@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-heritage-cream: #F9F7F2;
+  --color-heritage-ink: #1A1A1A;
+  --color-heritage-gold: #B08D57;
+  --color-heritage-burgundy: #4A1010;
+  --color-heritage-forest: #1b3022;
+}
+
+@layer base {
+  body {
+    @apply bg-heritage-cream text-heritage-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.bg-grid-lines {
+  background-image: linear-gradient(to right, #1A1A1A 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.luxury-underline {
+  @apply relative inline-block;
+}
+
+.luxury-underline::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-[1px] bg-heritage-ink/20 transform scale-x-0 transition-transform duration-500 origin-right;
+}
+
+.luxury-underline:hover::after {
+  @apply scale-x-100 origin-left;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-heritage-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-heritage-ink/10 transition-colors rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-heritage-gold/50;
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
